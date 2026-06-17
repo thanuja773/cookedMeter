@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CookedMeter | How Cooked Are You?</title>
+    <meta name="description" content="The internet’s most accurate AI-powered university survival assessment platform. Find out how cooked you really are.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="floating-bg">
+        <div class="float-item" style="--d: 0s; --x: 10vw; --y: 20vh;">📚</div>
+        <div class="float-item" style="--d: 2s; --x: 80vw; --y: 15vh;">☕</div>
+        <div class="float-item" style="--d: 4s; --x: 20vw; --y: 70vh;">📝</div>
+        <div class="float-item" style="--d: 1s; --x: 75vw; --y: 80vh;">💻</div>
+        <div class="float-item" style="--d: 3s; --x: 50vw; --y: 40vh;">😭</div>
+        <div class="float-item" style="--d: 5s; --x: 90vw; --y: 50vh;">🎓</div>
+    </div>
+
+    <nav class="navbar">
+        <div class="logo">🔥 CookedMeter</div>
+        <div class="nav-links">
+            <a href="#health-check">Health Check</a>
+            <a href="#leaderboard">Leaderboard</a>
+            <a href="#engine">AI Engine</a>
+        </div>
+        <button class="btn btn-secondary btn-small">Sign In</button>
+    </nav>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero" id="hero">
+            <div class="hero-content">
+                <div class="badge">🔥 Trusted by 500,000+ Stressed Students</div>
+                <h1 class="headline">How <span class="gradient-text">Cooked</span> Are You?</h1>
+                <p class="subheadline">The internet’s most accurate AI-powered university survival assessment platform.</p>
+                <div class="hero-buttons">
+                    <button class="btn btn-primary" onclick="document.getElementById('health-check').scrollIntoView({behavior: 'smooth'})">Check My Status</button>
+                    <button class="btn btn-secondary" onclick="document.getElementById('leaderboard').scrollIntoView({behavior: 'smooth'})">View Global Rankings</button>
+                </div>
+            </div>
+            
+            <div class="hero-illustration">
+                <div class="gauge-container">
+                    <svg viewBox="0 0 200 100" class="gauge-svg">
+                        <path d="M 20 100 A 80 80 0 0 1 180 100" class="gauge-bg" />
+                        <path d="M 20 100 A 80 80 0 0 1 180 100" class="gauge-fill" />
+                    </svg>
+                    <div class="gauge-needle"></div>
+                    <div class="gauge-labels">
+                        <span>0%<br>Thriving 😎</span>
+                        <span>50%<br>Medium Rare 😬</span>
+                        <span>100%<br>Finished 🔥</span>
+                    </div>
+                    <div class="gauge-center">
+                        <span id="hero-gauge-val">75%</span>
+                        <small>Well Done 💀</small>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 1: Health Check -->
+        <section class="health-check" id="health-check">
+            <h2 class="section-title">University Health Check</h2>
+            <div class="quiz-container glass-card">
+                <div id="quiz-question" class="quiz-question">
+                    <h3>How many assignments are pending?</h3>
+                    <div class="quiz-options">
+                        <button class="quiz-btn" data-val="0">0 (I am a liar)</button>
+                        <button class="quiz-btn" data-val="25">1-3 (Manageable)</button>
+                        <button class="quiz-btn" data-val="75">4-7 (Danger Zone)</button>
+                        <button class="quiz-btn" data-val="100">Lost count</button>
+                    </div>
+                </div>
+                <div id="quiz-result" class="quiz-result hidden">
+                    <div class="score-circle">
+                        <span id="final-score">92%</span>
+                    </div>
+                    <h3 class="status-title gradient-text">Legendary Cooked</h3>
+                    <p class="status-desc">"You have reached a level of academic danger previously thought impossible."</p>
+                    <button class="btn btn-primary btn-small mt-4" id="reset-quiz">Retake Assessment</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: Live Stats -->
+        <section class="stats" id="stats">
+            <div class="stat-card glass-card">
+                <div class="stat-number counter" data-target="93281">0</div>
+                <div class="stat-label">Students currently panicking</div>
+            </div>
+            <div class="stat-card glass-card">
+                <div class="stat-number counter" data-target="812943">0</div>
+                <div class="stat-label">Assignments ignored today</div>
+            </div>
+            <div class="stat-card glass-card">
+                <div class="stat-number counter" data-target="201211">0</div>
+                <div class="stat-label">Last-minute submissions</div>
+            </div>
+            <div class="stat-card glass-card">
+                <div class="stat-number counter" data-target="98" data-suffix="%">0</div>
+                <div class="stat-label">Pretending to understand DSA</div>
+            </div>
+        </section>
+
+        <!-- Section 3: Leaderboard -->
+        <section class="leaderboard" id="leaderboard">
+            <h2 class="section-title">Cooked Leaderboard</h2>
+            <div class="leaderboard-grid">
+                <div class="rank-card glass-card rank-1">
+                    <div class="rank-badge">#1</div>
+                    <div class="rank-info">
+                        <h4>Final Year Student During Placement Season</h4>
+                        <div class="rank-bar"><div class="fill" style="width: 100%"></div></div>
+                    </div>
+                    <div class="rank-score">100% 🔥</div>
+                </div>
+                <div class="rank-card glass-card rank-2">
+                    <div class="rank-badge">#2</div>
+                    <div class="rank-info">
+                        <h4>Student With 38% Attendance</h4>
+                        <div class="rank-bar"><div class="fill" style="width: 95%"></div></div>
+                    </div>
+                    <div class="rank-score">95% 💀</div>
+                </div>
+                <div class="rank-card glass-card rank-3">
+                    <div class="rank-badge">#3</div>
+                    <div class="rank-info">
+                        <h4>Person Starting Exam Prep Tonight</h4>
+                        <div class="rank-bar"><div class="fill" style="width: 88%"></div></div>
+                    </div>
+                    <div class="rank-score">88% 😬</div>
+                </div>
+                <div class="rank-card glass-card rank-4">
+                    <div class="rank-badge">#4</div>
+                    <div class="rank-info">
+                        <h4>Student Who Said ‘I’ll Study Tomorrow’</h4>
+                        <div class="rank-bar"><div class="fill" style="width: 82%"></div></div>
+                    </div>
+                    <div class="rank-score">82% 🤡</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: AI Engine -->
+        <section class="engine" id="engine">
+            <h2 class="section-title">AI Prediction Engine</h2>
+            <div class="engine-grid">
+                <div class="feature-card glass-card">
+                    <div class="icon">📊</div>
+                    <h3>Attendance Predictor</h3>
+                    <p>Calculates exactly how many classes you can skip before failing.</p>
+                </div>
+                <div class="feature-card glass-card">
+                    <div class="icon">🛡️</div>
+                    <h3>Exam Survival Forecast</h3>
+                    <p>Predicts your chances of passing based on remaining caffeine.</p>
+                </div>
+                <div class="feature-card glass-card">
+                    <div class="icon">💼</div>
+                    <h3>Placement Probability</h3>
+                    <p>Analyzes your resume to determine if you'll live with your parents forever.</p>
+                </div>
+                <div class="feature-card glass-card">
+                    <div class="icon">🤬</div>
+                    <h3>Professor Anger Detection</h3>
+                    <p>AI sentiment analysis of your professor's passive-aggressive emails.</p>
+                </div>
+                <div class="feature-card glass-card">
+                    <div class="icon">🎯</div>
+                    <h3>Assignment Radar</h3>
+                    <p>Alerts you 5 minutes before the deadline for maximum adrenaline.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 5: Testimonials -->
+        <section class="testimonials" id="testimonials">
+            <h2 class="section-title">Wall of Shame</h2>
+            <div class="testimonial-grid">
+                <div class="testimonial-card glass-card">
+                    <p class="quote">"Found out I was 97% cooked. Website was surprisingly accurate."</p>
+                    <div class="author">- CS Major, Semester 6</div>
+                </div>
+                <div class="testimonial-card glass-card">
+                    <p class="quote">"My attendance increased from 42% to 43%. Life changing."</p>
+                    <div class="author">- Mechanical Eng, Year 2</div>
+                </div>
+                <div class="testimonial-card glass-card">
+                    <p class="quote">"Parents saw my score and immediately called me."</p>
+                    <div class="author">- Former Medical Student</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 6: Global Map -->
+        <section class="global-map" id="map">
+            <h2 class="section-title">Global Heat Map</h2>
+            <div class="map-container glass-card">
+                <div class="map-illustration">
+                    <!-- Abstract Map Representation -->
+                    <div class="map-nodes">
+                        <div class="node pulse critical" style="top: 30%; left: 20%;">
+                            <span class="tooltip">Most Cooked Univ<br>Computer Science Dept</span>
+                        </div>
+                        <div class="node pulse warning" style="top: 50%; left: 70%;">
+                            <span class="tooltip">Most Cooked Country</span>
+                        </div>
+                        <div class="node pulse danger" style="top: 40%; left: 45%;">
+                            <span class="tooltip">Critical Danger Zone<br>Finals Week</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="map-legend">
+                    <div class="legend-item"><span class="dot danger"></span> Extreme Panic</div>
+                    <div class="legend-item"><span class="dot critical"></span> Computer Science Dept</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Final CTA -->
+        <section class="final-cta">
+            <h2>Stop Wondering.<br>Find Out How Cooked You Really Are.</h2>
+            <button class="btn btn-primary large-btn" onclick="document.getElementById('health-check').scrollIntoView({behavior: 'smooth'})">🔥 Calculate My Cookedness</button>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="logo">🔥 CookedMeter</div>
+            <p>Not responsible for emotional damage caused by results.</p>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2026 CookedMeter Inc. All rights reserved (probably).
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
